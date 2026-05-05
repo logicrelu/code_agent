@@ -136,16 +136,6 @@ Agent 向 LLM 暴露了以下工具：
 | `background_run` | 在后台异步运行命令 |
 | `check_background` | 检查后台任务状态 |
 
-### 记忆系统工具
-
-| 工具名 | 功能 |
-|--------|------|
-| `memory_save` | 保存到永久记忆 |
-| `memory_save_temp` | 保存到临时记忆 |
-| `memory_search` | 关键词搜索记忆 |
-| `memory_semantic` | 基于 LLM 的语义搜索 |
-| `memory_list` | 列出所有记忆 |
-| `memory_clear_temp` | 清空临时记忆 |
 
 ## 项目结构
 
