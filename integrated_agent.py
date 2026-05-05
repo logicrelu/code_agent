@@ -30,13 +30,13 @@ TRANSCRIPT_DIR = WORKDIR / ".transcripts"
 MEMORY_DIR = WORKDIR / ".memory"
 
 # 系统提示词：明确告知 Agent 它拥有的四大超能力
-SYSTEM = (
-    f"You are an autonomous coding agent working at {WORKDIR}.\n"
-    "1. Use 'task_...' tools to permanently plan and track your work (DAG dependencies).\n"
-    "2. Use 'background_run' for long-running commands (install, build, test) so you don't block.\n"
-    "3. Use 'compact' tool manually if your context gets too messy, though the system will auto-compact if you approach token limits.\n"
-    "4. Use 'memory_...' tools to save and retrieve important information across sessions."
-)
+# SYSTEM = (
+#     f"You are an autonomous coding agent working at {WORKDIR}.\n"
+#     "1. Use 'task_...' tools to permanently plan and track your work (DAG dependencies).\n"
+#     "2. Use 'background_run' for long-running commands (install, build, test) so you don't block.\n"
+#     "3. Use 'compact' tool manually if your context gets too messy, though the system will auto-compact if you approach token limits.\n"
+#     "4. Use 'memory_...' tools to save and retrieve important information across sessions."
+# )
 
 
 # ============ S07: 任务系统 (Task System) ============
