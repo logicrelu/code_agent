@@ -192,25 +192,25 @@ def micro_compact(messages: list):
             name = tool_name_map.get(result.get("tool_use_id"), "unknown")
             result["content"] = f"[Previous: used {name}]"
 
-def auto_compact(messages: list) -> list:
-    """第 2 层压缩：调用 LLM 对对话进行总结，截断历史"""
-    TRANSCRIPT_DIR.mkdir(exist_ok=True)
-    t_path = TRANSCRIPT_DIR / f"transcript_{int(time.time())}.jsonl"
-    with open(t_path, "w") as f:
-        for m in messages: f.write(json.dumps(m, default=str) + "\n")
-    print(f"\033[90m[历史记录已退避保存至: {t_path}]\033[0m")
+# def auto_compact(messages: list) -> list:
+#     """第 2 层压缩：调用 LLM 对对话进行总结，截断历史"""
+#     TRANSCRIPT_DIR.mkdir(exist_ok=True)
+#     t_path = TRANSCRIPT_DIR / f"transcript_{int(time.time())}.jsonl"
+#     with open(t_path, "w") as f:
+#         for m in messages: f.write(json.dumps(m, default=str) + "\n")
+#     print(f"\033[90m[历史记录已退避保存至: {t_path}]\033[0m")
     
-    # 调用 LLM 生成摘要
-    resp = client.messages.create(
-        model=MODEL,
-        messages=[{"role": "user", "content": "Summarize this conversation for continuity. Include: 1) What was accomplished, 2) Current state, 3) Key decisions made.\n\n" + json.dumps(messages, default=str)[:80000]}],
-        max_tokens=2000,
-    )
-    # 用摘要替换漫长的历史
-    return [
-        {"role": "user", "content": f"[Conversation compressed. Log: {t_path}]\n\n{resp.content[0].text}"},
-        {"role": "assistant", "content": "Understood. I have the context from the summary. Continuing."}
-    ]
+#     # 调用 LLM 生成摘要
+#     resp = client.messages.create(
+#         model=MODEL,
+#         messages=[{"role": "user", "content": "Summarize this conversation for continuity. Include: 1) What was accomplished, 2) Current state, 3) Key decisions made.\n\n" + json.dumps(messages, default=str)[:80000]}],
+#         max_tokens=2000,
+#     )
+#     # 用摘要替换漫长的历史
+#     return [
+#         {"role": "user", "content": f"[Conversation compressed. Log: {t_path}]\n\n{resp.content[0].text}"},
+#         {"role": "assistant", "content": "Understood. I have the context from the summary. Continuing."}
+#     ]
 
 
 # ============ S09: 记忆系统 (Memory System) ============
